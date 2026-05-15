@@ -1,8 +1,6 @@
-from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
 from models import SessionLocal, Order, Customer
-import time
 
 def send_message(customer_name: str, phone: str, message: str):
     """Mock function to simulate sending SMS/WhatsApp."""
@@ -61,18 +59,7 @@ def check_and_send_reminders():
     finally:
         db.close()
 
-def start_scheduler():
-    scheduler = BackgroundScheduler()
-    # Run once a day at 9 AM
-    scheduler.add_job(check_and_send_reminders, 'cron', hour=9)
-    scheduler.start()
-    print("Reminder scheduler started.")
-
 if __name__ == "__main__":
-    start_scheduler()
-    try:
-        # Keep the main thread alive
-        while True:
-            time.sleep(2)
-    except (KeyboardInterrupt, SystemExit):
-        pass
+    print("Starting reminder check...")
+    check_and_send_reminders()
+    print("Reminder check complete.")
